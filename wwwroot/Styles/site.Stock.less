@@ -1,0 +1,207 @@
+﻿// Variables for customization
+@animation-duration: 2s;
+@h1-color: #ffffff;
+@filterHeight: 70%;
+@filterWidth: 20%;
+@DG: rgb(26, 26, 26);
+
+// Animate h1 elements
+@keyframes fadeInSlideUp {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    color: @h1-color;
+    font-size: 3em;
+    animation: fadeInSlideUp @animation-duration ease-out;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+// Responsive design adjustments for smaller screens
+@media screen and (max-width: 768px) {
+    h1 {
+        font-size: 2em;
+    }
+}
+
+/* Inventory Page Layout */
+.inventory-page {
+    padding: 2rem;
+    color: #fff;
+    min-height: 100vh;
+}
+
+.inventory-container {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+/* Sidebar for Filters */
+.inventory-filters-sidebar {
+    height: @filterHeight;
+    width: @filterWidth;
+    background-color: #1a1a1a;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    position: sticky;
+    top: 1rem; /* Ensures it remains within inventory */
+    align-self: start; /* Stops unwanted floating */
+}
+
+.inventory-filters-sidebar h2 {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.inventory-filters-sidebar form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.inventory-filters-sidebar label {
+    font-size: 1rem;
+    color: #cccccc;
+}
+
+.inventory-filters-sidebar input,
+.inventory-filters-sidebar select {
+    padding: 0.5rem;
+    border-radius: 0.3rem;
+    border: 1px solid #444444;
+    font-size: 1rem;
+    color: #fff;
+    background-color: #2c2c2c;
+}
+
+.inventory-filters-sidebar input::placeholder,
+.inventory-filters-sidebar select option {
+    color: #bbbbbb;
+}
+
+/* Apply Button */
+.inventory-filters-sidebar .button {
+    padding: 0.8rem;
+    background-color: #1a1a1a;
+    color: #fff;
+    font-size: 1rem;
+    border-radius: 0.5rem;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.inventory-filters-sidebar .button:hover {
+    background-color: #2c2c2c;
+    transform: translateY(-2px);
+}
+
+/* Main Inventory Section */
+.inventory-cards-section {
+    flex: 1;
+    padding: 1rem;
+    overflow-y: auto;
+}
+
+.inventory-cards-section h1 {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.inventory-cards-section h2 {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+/* Featured Vehicles Section */
+.featured-container {
+    width: 92%;
+    padding: 2rem;
+    background-color: @DG;
+    color: #fff;
+    text-align: center;
+    border-radius: 0.5rem;
+    left: 50%;
+    transform: translate(2.3%, -0%);
+}
+
+.featured-container h2 {
+    margin-bottom: 1rem;
+}
+
+.featured-content {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+}
+
+/* Cards Wrapper */
+.cards-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    display: flex;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 0.8rem 0;
+}
+
+.cards {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    flex-wrap: nowrap;
+    padding: 0;
+    margin: 0;
+}
+
+.cards li {
+    width: 12rem;
+    height: 12rem;
+    position: relative;
+}
+
+.cards li img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0.6rem;
+    transition: transform 0.3s ease;
+    box-shadow: 0 2px 4px rgba(255, 255, 255, 0.2);
+}
+
+.cards li img:hover {
+    transform: scale(1.05);
+}
+
+.cards li .car-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    padding: 0.3rem;
+    font-size: 0.8rem;
+}
+
+/* Responsive Adjustments */
+@media screen and (max-width: 768px) {
+    .inventory-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .inventory-filters-sidebar {
+        width: 100%;
+        margin-bottom: 1rem;
+    }
+}

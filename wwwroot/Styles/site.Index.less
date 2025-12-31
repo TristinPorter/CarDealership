@@ -1,0 +1,47 @@
+﻿// Variables for customization
+@hero-image: url('/Assets/HeroImage.jpg');
+@hero-height: 100vh;
+@animation-duration: 2s;
+@h1-color: #ffffff;
+
+// Hero section styling
+.Hero {
+    width: 100%;
+    height: @hero-height;
+    background-image: @hero-image;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+// Animate h1 elements
+@keyframes fadeInSlideUp {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    color: @h1-color;
+    font-size: 3em;
+    animation: fadeInSlideUp @animation-duration ease-out;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+// Responsive design adjustments for smaller screens
+@media screen and (max-width: 768px) {
+    h1 {
+        font-size: 2em;
+    }
+}
+

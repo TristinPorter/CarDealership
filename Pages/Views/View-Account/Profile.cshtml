@@ -1,0 +1,98 @@
+﻿@page "/Profile"
+@{
+    Layout = null;
+}
+@model ProfileModel
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Profile Upload</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #121212;
+            color: #ffffff;
+        }
+
+        .profile-container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 30px;
+            background: #1e1e1e;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .btn-custom {
+            background-color: #6200ea;
+            color: white;
+        }
+
+            .btn-custom:hover {
+                background-color: #3700b3;
+            }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="profile-container">
+            <h2>Profile Picture Upload</h2>
+            <hr>
+            <p>@($"{Model.LoggedInUser.username}")</p>
+            <div class="profile-picture">
+                <img id="profileImage" src="/Uploads/@($"{Model.LoggedInUser.username}.png")"
+                     alt="Profile Picture"
+                     class="img-fluid rounded-circle"
+                     width="150"
+                     onerror="this.onerror=null; this.src='/Assets/Profile.png';">
+            </div>
+
+            <form id="profileUploadForm">
+                <input type="file" id="profileImageInput" accept="image/*" class="form-control mt-3">
+                <button type="button" class="btn btn-custom mt-3" onclick="uploadProfilePicture()">Upload</button>
+            </form>
+        </div>
+    </div>
+        <script>
+        async function uploadProfilePicture() {
+            const fileInput = document.getElementById("profileImageInput");
+            const file = fileInput.files[0];
+
+            if (!file) {
+                alert("Please select a file.");
+                return;
+            }
+
+            const formData = new FormData();
+
+            // Get username from Razor syntax
+            const username = "@Model.LoggedInUser.username"; // Directly inject from Razor
+            const fileExtension = file.name.split('.').pop();
+            const fileName = `${username}.${fileExtension}`;
+
+            formData.append("file", file);
+            formData.append("username", username); // Send username to backend
+
+            try {
+                const response = await fetch("/upload", {
+                    method: "POST",
+                    body: formData
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    document.getElementById("profileImage").src = result.filePath;
+                } else {
+                    alert("Upload failed.");
+                }
+            } catch (error) {
+                alert("Error uploading file.");
+            }
+        }
+    </script>
+</body>
+</html>

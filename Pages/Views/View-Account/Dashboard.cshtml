@@ -1,0 +1,28 @@
+﻿@page "/Dashboard"
+@model DashboardModel
+
+@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
+@{
+    var position = HttpContextAccessor.HttpContext.Session.GetString("Position");
+}
+
+<h2>Welcome to the Dashboard!</h2>
+
+@if (position == "Admin" || position == "Owner")
+{
+    <section name="DashboardView" class="DashboardView">
+        <h3>Dashboard Access</h3>
+        <p>Welcome to the dashboard! You have access to general features.</p>
+    </section>
+}
+else if (position == "IT")
+{
+    Response.Redirect("/IT"); // Redirect IT users
+}
+else
+{
+    <section name="GeneralAccess" class="GeneralAccess">
+        <h3>General Access</h3>
+        <p>Welcome! Contact your administrator if you need additional permissions.</p>
+    </section>
+}

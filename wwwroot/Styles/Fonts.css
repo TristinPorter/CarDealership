@@ -1,0 +1,25 @@
+﻿@font-face {
+    font-family: 'Main';
+    src: url('https://localhost:7105/Assets/Fonts/RuggedRide.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Secondary';
+    src: url('/Assets/Fonts/Defused.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Body';
+    src: url('/Assets/Fonts/TitanOne.ttf') format('truetype');
+}
+h1 {
+    font-family: 'Main'!important;
+}
+
+h2 {
+    font-family: 'Secondary'!important;
+}
+
+h3, h4, h5, p {
+    font-family: 'Body'!important;
+}

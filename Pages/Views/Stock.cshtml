@@ -1,0 +1,286 @@
+﻿@page "/Stock"
+@model Car_Dealership.Pages.Views.StockModel
+<style>
+    @@keyframes adjust-z-index {
+        0%
+
+    {
+        z-index: 1;
+    }
+
+    50% {
+        z-index: 100;
+    }
+
+    100% {
+        z-index: 1;
+    }
+
+    }
+
+    @@keyframes rotate-cover {
+        0%
+
+    {
+        transform: translateX(-100%) rotateY(-45deg);
+    }
+
+    35% {
+        transform: translateX(0) rotateY(-45deg);
+    }
+
+    50% {
+        transform: rotateY(0) translateZ(1em) scale(1.5);
+    }
+
+    65% {
+        transform: translateX(0) rotateY(45deg);
+    }
+
+    100% {
+        transform: translateX(100%) rotateY(45deg);
+    }
+
+    }
+
+    .feat li {
+        view-timeline-name: --li-in-and-out-of-view;
+        view-timeline-axis: inline;
+        animation: linear adjust-z-index both;
+        animation-duration: auto;
+        animation-timeline: --li-in-and-out-of-view;
+        animation-range: contain 0 contain 100%;
+        perspective: 40em;
+        position: relative;
+        z-index: 1;
+        will-change: z-index;
+        user-select: none;
+    }
+
+        .feat li > img {
+            animation: linear rotate-cover both;
+            animation-duration: auto;
+            animation-timeline: --li-in-and-out-of-view;
+            animation-range: contain 0 contain 100%;
+            transform: translateX(-100%) rotateY(-45deg);
+            will-change: transform;
+        }
+
+    :root {
+        --cover-size: 10%;
+    }
+
+    @@media (max-width: 800px) {
+        : root
+
+    {
+        --cover-size: 9rem;
+    }
+
+    }
+
+    @@media (max-width: 500px) {
+        : root
+
+    {
+        --cover-size: 6rem;
+    }
+
+    }
+
+    body,
+    html {
+        height: 100%;
+        width: 100%;
+        text-align: center;
+    }
+
+    body {
+        font-family: sans-serif;
+        display: flex;
+        flex-direction: column;
+        gap: 1em;
+        padding: 1em;
+    }
+
+    @@supports (place-content: safe center) {
+        body
+
+    {
+        place-content: safe center;
+    }
+
+    }
+
+    .feat {
+        list-style: none;
+        overflow-x: scroll;
+        width: 100%;
+        white-space: nowrap;
+    }
+
+        .feat:focus {
+            outline-color: #666;
+        }
+
+        .feat:not(.active) {
+            scroll-snap-type: x mandatory;
+        }
+
+        .feat li {
+            display: inline-block;
+            width: var(--cover-size);
+            height: var(--cover-size);
+            scroll-snap-align: center;
+        }
+
+            .feat li img {
+                display: block;
+                width: 8vw; <!--Looking for it-->
+                height: 10vh;
+                -webkit-box-reflect: below 0.5em linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.25));
+            }
+
+    .feat {
+        min-height: calc(var(--cover-size) * 2.5);
+        min-width: 100vw);
+        margin: 0 auto;
+        padding: calc(var(--cover-size) / 3 * 2) 0;
+    }
+
+        .feat li:first-of-type {
+            margin-left: calc(50% - var(--cover-size) / 2);
+        }
+
+        .feat li:last-of-type {
+            margin-right: calc(50% - var(--cover-size) / 2);
+        }
+
+    :is(.warning:hover, .warning:has(:focus-within)) {
+        opacity: 1;
+    }
+
+    .warning > :first-child {
+        margin-top: 0;
+    }
+
+    .warning > :last-child {
+        margin-bottom: 0;
+    }
+
+    .warning a {
+        color: #00f;
+    }
+
+    .warning--info {
+        border: 1px solid #123456;
+        background: rgba(205, 230, 255, 0.8);
+    }
+
+    #debug::after {
+        content: " Show Debug";
+        margin-left: 1.5em;
+        color: #fff;
+        white-space: nowrap;
+    }
+
+    #debug:checked + .feat {
+        border: 1px solid #0f0;
+    }
+
+        #debug:checked + .feat li {
+            text-align: center;
+            color: #fff;
+            border: 1px solid #00f;
+        }
+
+            #debug:checked + .feat li::before {
+                content: attr(id);
+                display: block;
+                position: absolute;
+                inset: 0;
+                line-height: var(--cover-size);
+                opacity: 0.5;
+            }
+
+            #debug:checked + .feat li img {
+                opacity: 0.5;
+            }
+</style>
+
+<body>
+    <!-- Featured Vehicles Section -->
+    <section id="featured-section" class="featured-container">
+        <h2>Featured Vehicles</h2>
+        <p>Check out our top picks for this season!</p>
+        <div class="featured-content">
+            <!-- Promotional content or highlighted vehicles -->
+            <ul class="feat" tabindex="0">
+                <li><img draggable="false" height="120" src="Assets/CarPhoto/F-150 Lightning.jpg" width="120"></li>
+                <li><img draggable="false" height="120" src="Assets/CarPhoto/Cyberbeast.jpg" width="120"></li>
+                <li><img draggable="false" height="120" src="Assets/CarPhoto/Silverado 2500HD.jpg" width="120"></li>
+                <li><img draggable="false" height="120" src="Assets/CarPhoto/3500 Tradesman.jpg" width="120"></li>
+                <li><img draggable="false" height="120" src="Assets/CarPhoto/Sierra 3500HD Denali.jpg" width="120"></li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="Inventory" class="inventory-page">
+        <div class="inventory-container">
+            <!-- Sidebar with filters (Now inside inventory) -->
+            <aside class="inventory-filters-sidebar">
+                <form id="filters-form">
+                    <h2>Filters</h2>
+
+                    <label for="make">Make:</label>
+                    <select id="make" name="make">
+                        <option value="">All</option>
+                        <option value="Ram">Ram</option>
+                        <option value="Ford">Ford</option>
+                        <option value="Chevrolet">Chevrolet</option>
+                        <option value="Tesla">Tesla</option>
+                        <option value="GMC">GMC</option>
+                    </select>
+
+                    <label for="model">Model:</label>
+                    <input type="text" id="model" name="model" placeholder="e.g., F-150 XLT" />
+
+                    <label for="year">Year:</label>
+                    <input type="number" id="year" name="year" placeholder="e.g., 2022" />
+
+                    <label for="min-price">Min Price:</label>
+                    <input type="number" id="min-price" name="minPrice" placeholder="e.g., 10000" />
+
+                    <label for="max-price">Max Price:</label>
+                    <input type="number" id="max-price" name="maxPrice" placeholder="e.g., 50000" />
+
+                    <button type="button" id="apply-filters" class="button">Apply</button>
+                </form>
+            </aside>
+
+            <!-- Inventory Listing -->
+            <main class="inventory-cards-section">
+                @foreach (var brandGroup in Model.StockList.OrderBy(car => car.make).GroupBy(car => car.make))
+                {
+                    <h2>@brandGroup.Key</h2>
+                    <div class="cards-wrapper">
+                        <ul class="cards">
+                            @foreach (var car in brandGroup)
+                            {
+                                <li>
+                                    <a href="/Inventory/@car.model">
+                                        <img src="Assets/CarPhoto/@($"{car.model}.jpg")" alt="@car.make @car.model" />
+                                        <div class="car-info">
+                                            <p>@car.make @car.model (@car.year)</p>
+                                            <p>$@car.price</p>
+                                        </div>
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                }
+            </main>
+        </div>
+    </section>
+</body>

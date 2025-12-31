@@ -1,0 +1,115 @@
+﻿@{
+    var currentPage = (ViewContext.ActionDescriptor as Microsoft.AspNetCore.Mvc.RazorPages.PageActionDescriptor)?.RelativePath;
+    var scriptPath = $"/Scripts/site.{System.IO.Path.GetFileNameWithoutExtension(currentPage)}.js";
+    var stylePath = $"/Styles/site.{System.IO.Path.GetFileNameWithoutExtension(currentPage)}.less";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        /* Dropdown container */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Dropdown button */
+        .dropbtn {
+            padding: 12px 16px;
+            color: #ddd; /* Light gray text */
+            font-size: 16px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+            .dropbtn:hover {
+                color: #f0f0f0; /* Slight highlight effect */
+            }
+
+        /* Dropdown content */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: #222; /* Dark dropdown background */
+            min-width: 180px;
+            border-radius: 5px; /* Slightly rounded corners */
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.4); /* Subtle shadow */
+            overflow: hidden;
+            transition: all 0.3s ease-in-out;
+        }
+
+            /* Dropdown items */
+            .dropdown-content li {
+                list-style: none;
+            }
+
+            .dropdown-content a {
+                display: block;
+                padding: 12px 16px;
+                color: #bbb; /* Muted gray */
+                text-decoration: none;
+                font-size: 15px;
+                transition: background 0.3s ease, color 0.3s ease;
+            }
+
+            /* Hover effect on dropdown items */
+            .dropdown-content li:hover {
+                background: #333; /* Darker on hover */
+                color: #fff;
+            }
+
+        /* Smooth dropdown open */
+        .dropdown:hover .dropdown-content {
+            display: block;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        /* Keyframe animation for fade effect */
+        @@keyframes fadeIn {
+            from
+
+        {
+            opacity: 0;
+            transform: translateY(-5px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        }
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--Styles-->
+    <link rel="stylesheet" type="text/css" href="/Styles/site.less">
+    <link rel="stylesheet" type="text/css" href="/Styles/site.Navbar.less">
+    <link rel="stylesheet" type="text/css" href="/Styles/site.Footer.less">
+    <link rel="stylesheet" type="text/css" href="/Styles/site.Mobile.less">
+    <!--Styles-->
+
+    <!--Fonts & Icons-->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="/Styles/Fonts.css">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <!--Fonts & Icons-->
+
+    <!--Dynamic-->
+    <link rel="stylesheet" href="@stylePath"/>
+    <script src="@scriptPath"></script>
+    <!--Dynamic-->
+</head>
+<body>
+    @Html.Partial("_Header")
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+    @await RenderSectionAsync("Scripts", required: false)
+    <script src="/Scripts/site.js"></script>
+    <content-footer/>
+</body>
+</html>

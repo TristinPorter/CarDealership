@@ -1,0 +1,111 @@
+﻿@page "/Register"
+@model RegisterModel
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #111;
+            color: #ddd;
+            font-family: Arial, sans-serif;
+        }
+
+        .myContainer {
+            width: 350px;
+            margin: 100px auto;
+            padding: 20px;
+            background: #222;
+            border-radius: 8px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        .form-control {
+            background: #333;
+            color: #ddd;
+            border: 1px solid #444;
+        }
+
+            .form-control:focus {
+                background: #444;
+                color: white;
+                border-color: #f0a500;
+            }
+
+        .btn-primary {
+            background: #f0a500;
+            border: none;
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            transition: background 0.3s ease;
+        }
+
+            .btn-primary:hover {
+                background: #d88a00;
+            }
+
+        .success-message {
+            color: #0f0;
+        }
+
+        .error-message {
+            color: #f00;
+        }
+
+        /* Center text links */
+        .text-center a {
+            color: #f0a500;
+            text-decoration: none;
+        }
+
+            .text-center a:hover {
+                text-decoration: underline;
+            }
+    </style>
+</head>
+<body>
+    <div class="myContainer">
+        <h2 class="text-center">Register</h2>
+
+        <!-- Validation Summary -->
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+        <form method="post">
+            <div class="mb-3">
+                <label for="firstname" class="form-label">First Name:</label>
+                <input type="text" id="firstname" asp-for="Firstname" class="form-control" />
+                <span asp-validation-for="Firstname" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label for="lastname" class="form-label">Last Name:</label>
+                <input type="text" id="lastname" asp-for="Lastname" class="form-control" />
+                <span asp-validation-for="Lastname" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label for="department" class="form-label">Department:</label>
+                <input type="text" id="department" asp-for="Department" class="form-control" />
+                <span asp-validation-for="Department" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">Password:</label>
+                <input type="password" id="password" asp-for="Password" class="form-control" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Register</button>
+            <div class="text-center mt-3">
+                <a href="/ForgotPassword">Forgot Password?</a> |
+                <a href="/Login">Login</a>
+            </div>
+        </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

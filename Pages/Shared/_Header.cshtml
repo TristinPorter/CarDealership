@@ -1,0 +1,63 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+<nav class="navbar">
+    <div class="navbar-container">
+        <div class="brand">
+            <a href="/">Doug's Trucks</a>
+        </div>
+
+        <div class="profile-image-container">
+            @if (HttpContextAccessor.HttpContext.User.Identity.IsAuthenticated)
+            {
+                var username = HttpContextAccessor.HttpContext.User.Identity.Name;
+                var profileImagePath = $"/Uploads/{username}.png";
+
+                <img src="@profileImagePath"
+                     alt="Profile Picture"
+                     class="img-fluid rounded-circle"
+                     width="50"
+                     onerror="this.onerror=null; this.src='/Assets/Profile.png';">
+            }
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/Stock">Inventory</a></li>
+            <li><a href="/Financing">Financing</a></li>
+
+            @if (HttpContextAccessor.HttpContext.User.Identity.IsAuthenticated)
+            {
+                <li class="dropdown">
+                    <a href="#" class="dropbtn">Staff</a>
+                    <ul class="dropdown-content">
+                        <li><a href="/Dashboard">Dashboard</a></li>
+                        <li><a href="/HR">Human Resources</a></li>
+                        <li><a href="/IT">IT Support</a></li>
+                    </ul>
+                </li>
+                <li><a href="/Logout">Logout</a></li>
+            }
+            else
+            {
+                <li><a href="/Login">Login</a></li>
+            }
+        </ul>
+    </div>
+</nav>
+<style>
+    .profile-image-container {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+    }
+
+        .profile-image-container img {
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            border: 2px solid #fff; /* Optional: Add a border for better visibility */
+        }
+
+
+</style>

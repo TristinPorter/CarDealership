@@ -1,0 +1,87 @@
+﻿// Define color variables
+@background-color: #1a1a1a;
+@text-color: #cfcfcf;
+@accent-color: #3e2723;
+@shadow-color: rgba(0, 0, 0, 0.3);
+
+.navbar {
+    background-color: @background-color;
+    color: @text-color;
+    padding: 15px 20px;
+    font-family: 'Arial', sans-serif;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000; // Ensures it stays above other elements
+    box-shadow: 0 4px 6px @shadow-color;
+
+    .navbar-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .brand {
+        a {
+            text-decoration: none;
+            color: @text-color;
+            font-size: 24px;
+            font-weight: bold;
+            transition: color 0.3s ease, transform 0.3s ease;
+
+            &:hover,
+            &:focus {
+                color: @accent-color;
+                transform: translateY(-3px);
+            }
+        }
+    }
+
+    .nav-links {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+
+        li {
+            margin-left: 20px;
+
+            a {
+                text-decoration: none;
+                color: @text-color;
+                font-size: 16px;
+                padding: 8px 12px;
+                border-radius: 4px;
+                transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+
+                &:hover,
+                &:focus {
+                    background-color: @accent-color;
+                    color: #fff;
+                    transform: translateY(-3px);
+                }
+            }
+        }
+    }
+
+    .cta {
+        .cta-button {
+            text-decoration: none;
+            background-color: auto;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+
+            &:hover,
+            &:focus {
+                background-color: lighten(@accent-color, 10%);
+                transform: translateY(-3px);
+            }
+        }
+    }
+}

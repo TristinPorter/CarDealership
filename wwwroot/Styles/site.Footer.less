@@ -1,0 +1,58 @@
+﻿// Define color variables
+@background-color: #1a1a1a; // ultra-dark background
+@text-color: #cfcfcf; // light text for readability
+@accent-color: #3e2723; // dark, muddy brown accent
+@social-bg: #2a2a2a; // slightly lighter than the background
+@shadow-color: rgba(0, 0, 0, 0.3);
+
+.footer {
+    background-color: @background-color;
+    color: @text-color;
+    padding: 40px 20px;
+    font-family: 'Arial', sans-serif;
+    text-align: center;
+
+    .footer-container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .social-links {
+        margin-bottom: 20px;
+
+        .social-icon {
+            display: inline-block;
+            background-color: @social-bg;
+            width: 45px;
+            height: 45px;
+            line-height: 45px;
+            border-radius: 50%;
+            margin: 0 10px;
+            text-decoration: none;
+            color: #fff;
+            box-shadow: 0 2px 5px @shadow-color;
+            transition: all 0.3s ease;
+
+            &:hover,
+            &:focus {
+                background-color: @accent-color;
+                transform: translateY(-4px);
+            }
+
+            i {
+                font-size: 18px;
+                vertical-align: middle;
+            }
+        }
+    }
+
+    .footer-info {
+        border-top: 1px solid darken(@background-color, 10%);
+        padding-top: 20px;
+        margin-top: 20px;
+
+        p {
+            margin: 5px 0;
+        }
+    }
+}

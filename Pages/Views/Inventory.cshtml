@@ -1,0 +1,299 @@
+﻿@page "/Inventory/{carName}"
+@model InventoryModel
+
+@{
+    var carDetails = Model.CarDetails;
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@carDetails.make @carDetails.model (@carDetails.year)</title>
+    <style>
+        body {
+            font-family: "Segoe UI", sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url("/Assets/CarPhoto/@($"{carDetails.model}.jpg")") no-repeat center center fixed;
+            background-size: cover;
+            color: #E0E0E0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 25px;
+            text-align: center;
+            background-color: rgba(30, 30, 30, 0.85); /* Semi-transparent overlay */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            border-radius: 12px;
+            border: 1px solid #3A3A3A;
+        }
+
+        .header {
+            font-size: 2.8em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #D1A06F; /* Brown accent */
+        }
+
+        .details {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 1.5em;
+            color: #E0A96D; /* Brown-gold accent */
+            font-weight: bold;
+        }
+
+        .highlight {
+            font-weight: bold;
+            color: #D1A06F;
+        }
+
+        .description {
+            font-style: italic;
+            color: #CFCFCF;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">@carDetails.make @carDetails.model (@carDetails.year)</div>
+        <div class="price">Price: $@carDetails.price</div>
+        <div class="details">
+            <p><span class="highlight">Mileage:</span> @carDetails.mileage miles</p>
+            <p><span class="highlight">Color:</span> @carDetails.color</p>
+            <p><span class="highlight">Drivetrain:</span> @carDetails.drivetrain</p>
+            <p><span class="highlight">Fuel Type:</span> @carDetails.fuel_type</p>
+            <p><span class="highlight">Transmission:</span> @carDetails.transmission</p>
+            <p><span class="highlight">Condition:</span> @carDetails.condition</p>
+            <p><span class="highlight">In Stock:</span> @carDetails.in_stock_count units</p>
+        </div>
+        <div class="details">
+            <p class="highlight">Description:</p>
+            <p class="description">description</p>
+        </div>
+    </div>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="brand">
+                <a href="#">Doug's Trucks</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/Stock">Inventory</a></li>
+                <li><a href="/Financing">Financing</a></li>
+
+                <!-- Staff Dropdown -->
+                <li class="dropdown">
+                    <a href="#" class="dropbtn">Staff</a>
+                    <ul class="dropdown-content">
+                        <li><a href="/Login">Login</a></li>
+                        <li><a href="#HR">Human Resources</a></li>
+                        <li><a href="#IT">IT Support</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="/Contact">Contact</a></li>
+            </ul>
+
+            <div class="cta">
+                <a href="/" class="cta-button">Schedule Test Drive</a>
+            </div>
+        </div>
+    </nav>
+    <style>
+        /* Dropdown container */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Dropdown button */
+        .dropbtn {
+            padding: 12px 16px;
+            color: #ddd; /* Light gray text */
+            font-size: 16px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+            .dropbtn:hover {
+                color: #f0f0f0; /* Slight highlight effect */
+            }
+
+        /* Dropdown content */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: #222; /* Dark dropdown background */
+            min-width: 180px;
+            border-radius: 5px; /* Slightly rounded corners */
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.4); /* Subtle shadow */
+            overflow: hidden;
+            transition: all 0.3s ease-in-out;
+        }
+
+            /* Dropdown items */
+            .dropdown-content li {
+                list-style: none;
+            }
+
+            .dropdown-content a {
+                display: block;
+                padding: 12px 16px;
+                color: #bbb; /* Muted gray */
+                text-decoration: none;
+                font-size: 15px;
+                transition: background 0.3s ease, color 0.3s ease;
+            }
+
+            /* Hover effect on dropdown items */
+            .dropdown-content li:hover {
+                background: #333; /* Darker on hover */
+                color: #fff;
+            }
+
+        /* Smooth dropdown open */
+        .dropdown:hover .dropdown-content {
+            display: block;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        /* Keyframe animation for fade effect */
+        @@keyframes fadeIn {
+            from
+
+        {
+            opacity: 0;
+            transform: translateY(-5px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        }
+    </style>
+<style>
+        /* Define color variables */
+        :root {
+            --background-color: #1a1a1a;
+            --text-color: #cfcfcf;
+            --accent-color: #3e2723;
+            --shadow-color: rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar {
+            background-color: var(--background-color);
+            color: var(--text-color);
+            padding: 15px 20px;
+            font-family: 'Arial', sans-serif;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000; /* Ensures it stays above other elements */
+            box-shadow: 0 4px 6px var(--shadow-color);
+        }
+
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 24px;
+            font-weight: bold;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+            .brand a:hover,
+            .brand a:focus {
+                color: var(--accent-color);
+                transform: translateY(-3px);
+            }
+
+        .nav-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+            .nav-links li {
+                margin-left: 20px;
+            }
+
+            .nav-links a {
+                text-decoration: none;
+                color: var(--text-color);
+                font-size: 16px;
+                padding: 8px 12px;
+                border-radius: 4px;
+                transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+            }
+
+                .nav-links a:hover,
+                .nav-links a:focus {
+                    background-color: var(--accent-color);
+                    color: #fff;
+                    transform: translateY(-3px);
+                }
+
+        .cta .cta-button {
+            text-decoration: none;
+            background-color: var(--accent-color);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+            .cta .cta-button:hover,
+            .cta .cta-button:focus {
+                background-color: #5e3a2b; /* Slightly lighter shade of accent color */
+                transform: translateY(-3px);
+            }
+
+        .navbar {
+            background-color: var(--background-color);
+            color: var(--text-color);
+            padding: 15px 20px;
+            font-family: 'Arial', sans-serif;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000; /* Keeps navbar above other elements */
+            box-shadow: 0 4px 6px var(--shadow-color);
+        }
+
+        /* Ensure content is properly positioned below the navbar */
+        .container {
+            max-width: 800px;
+            margin: 80px auto 50px; /* Added top margin to prevent overlap */
+            padding: 25px;
+            text-align: center;
+            background-color: rgba(30, 30, 30, 0.85); /* Semi-transparent overlay */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            border-radius: 12px;
+            border: 1px solid #3A3A3A;
+        }
+
+
+</style>
+</body>
+</html>

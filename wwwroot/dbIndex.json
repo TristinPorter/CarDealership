@@ -1,0 +1,8 @@
+{
+  "TABLES": [
+    "Staff", //Holds all of your employeees
+    "Stock", //Holds all of your vehicles
+    "Username = CarDealership",
+    "Password = RazorPages"
+  ]
+}
